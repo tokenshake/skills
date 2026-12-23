@@ -1,0 +1,26 @@
+# Channel config for the youtube-channel-ingest skill.
+# One file per channel under channels/. The slug (filename without .yaml) is the
+# argument passed to the skill, e.g. "run youtube-channel-ingest for johnsmoneyadventures".
+
+channel_slug: johnsmoneyadventures
+channel_name: "John's Money Adventures"
+youtube_channel_id: "UCutyWKycadno0ffWyF3dZew" # verified via feed title "John's Money Adventures", 2026-08-22
+youtube_handle: "@Johnsmoneyadventures"
+
+# Area of interest this channel belongs to — becomes a tag on every note (alongside ai-note) and
+# determines which template gets used (templates/{channel_category}.md). Must be one
+# of the fixed set defined in SKILL.md Step 0 (finance, health, diet, spiritual, productivity,
+# technology, general).
+channel_category: finance
+
+# Permanent floor on how far back yt-dlp will ever consider videos, regardless of archive state.
+# YYYYMMDD format, passed straight to yt-dlp's --dateafter.
+# Set to 4 weeks before initial setup (2026-08-22), per user request to backfill the last 4 weeks.
+dateafter: "20260725"
+
+# yt-dlp's own --download-archive file for this channel (plain text, one "youtube VIDEO_ID" line
+# per processed video). yt-dlp reads and updates this itself — the skill never hand-writes it.
+state_file: state/johnsmoneyadventures.archive
+
+# Vault destinations
+inbox_target: .inbox/youtube/

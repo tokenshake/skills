@@ -1,0 +1,8 @@
+channel_slug: newmoney
+channel_name: "New Money"
+youtube_channel_id: "UCvSXMi2LebwJEM1s4bz5IBA" # verified via yt-dlp + RSS, 2026-08-27
+youtube_handle: "@NewMoneyYouTube"
+channel_category: finance
+dateafter: "20260729"
+state_file: state/newmoney.archive
+inbox_target: .inbox/youtube/

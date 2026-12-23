@@ -1,0 +1,26 @@
+{
+  "skill_name": "youtube-channel-ingest",
+  "evals": [
+    {
+      "id": 0,
+      "name": "typical-long-form",
+      "prompt": "Synthesize this real YouTube video transcript into a vault-ready reference note, following the youtube-channel-ingest skill's Step 2-4 (transcript cleanup already done, template synthesis, inbox-formatted note). Channel category is 'finance'. Video: 'The Real Reason Your Portfolio Isn't Growing Faster' by Investing Simplified - Professor G, published 2026-07-04, https://www.youtube.com/watch?v=iGgOk2tZ3xE. Transcript file: transcripts/iGgOk2tZ3xE-transcript.txt (~4000 words, typical episode length).",
+      "expected_output": "A note following templates/finance.md's exact structure (Source Guide, Comprehensive Summary > Thesis & Key Takeaways, Tickers/ETFs Mentioned table, Action Items, Risks/Caveats), wrapped in the .inbox contract frontmatter, with content grounded in the actual transcript (no invented tickers/numbers).",
+      "files": ["transcripts/iGgOk2tZ3xE-transcript.txt"]
+    },
+    {
+      "id": 1,
+      "name": "ticker-dense",
+      "prompt": "Synthesize this real YouTube video transcript into a vault-ready reference note, following the youtube-channel-ingest skill's Step 2-4. Channel category is 'finance'. Video: '7 Best ETFs to invest in ROTH IRA Forever (Updated for 2026)' by Investing Simplified - Professor G, published 2026-06-24, https://www.youtube.com/watch?v=cCBkciuSruQ. Transcript file: transcripts/cCBkciuSruQ-transcript.txt (~6100 words, this is the channel's longest and most ticker/ETF-dense video type, a direct stress test of the Tickers/ETFs Mentioned table).",
+      "expected_output": "A note following templates/finance.md's structure, with the Tickers/ETFs Mentioned table populated with the actual ETFs named in the video (expect ~7 distinct tickers given the title), each row's rationale/allocation grounded in what's actually said, not generic filler.",
+      "files": ["transcripts/cCBkciuSruQ-transcript.txt"]
+    },
+    {
+      "id": 2,
+      "name": "thinner-content",
+      "prompt": "Synthesize this real YouTube video transcript into a vault-ready reference note, following the youtube-channel-ingest skill's Step 2-4. Channel category is 'finance'. Video: \"You Do NOT Need $1.46 Million to Retire. Here's What You Actually Need.\" by Investing Simplified - Professor G, published 2026-04-30, https://www.youtube.com/watch?v=xEUQ5Xx9f1s. Transcript file: transcripts/xEUQ5Xx9f1s-transcript.txt (~2500 words, the shortest/thinnest of the three test videos, and largely conceptual rather than ticker-specific).",
+      "expected_output": "A note following templates/finance.md's structure. Since this video likely names few or no specific tickers, the Tickers/ETFs Mentioned table should honestly say 'None mentioned' (per SKILL.md Step 3's explicit rule) rather than being padded with unrelated tickers or omitted entirely.",
+      "files": ["transcripts/xEUQ5Xx9f1s-transcript.txt"]
+    }
+  ]
+}
