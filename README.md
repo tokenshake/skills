@@ -1,4 +1,4 @@
-# skills-library
+# A set of reusable agentic skills library
 
 A personal library of [Claude Code / Agent **Skills**](https://docs.claude.com/en/docs/claude-code/skills) — reusable, model-invoked workflows. Each top-level folder is one skill, defined by a `SKILL.md` with YAML frontmatter (`name`, `description`, optional `allowed-tools`) plus any supporting scripts, templates, and reference files.
 
